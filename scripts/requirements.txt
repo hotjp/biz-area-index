@@ -1,0 +1,2 @@
+# 业态指数分析依赖
+# coze_workload_identity 为预装包，无需列入

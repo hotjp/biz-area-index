@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>业态指数分析报告</title>
+<link rel="stylesheet" href="style.css">
+<script src="echarts.min.js"></script>
+<script type="text/javascript">
+  window._AMapSecurityConfig = {
+    securityJsCode: 'ccbf41b55dd9fd08802b3dac53706f22',
+  }
+</script>
+<script src="https://webapi.amap.com/maps?v=2.0&key=82ab7c030feac6bb59642a76a4fb317c"></script>
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- 左侧：地图区域 -->
+  <div class="map-pane">
+    <div class="map-search">
+      <input type="text" id="map-search-input" placeholder="🔍 在地图上搜索地点...">
+      <button id="map-search-btn">定位</button>
+    </div>
+    <div class="map-controls">
+      <button class="map-control-btn" id="map-type-btn" title="切换卫星图">🛰️</button>
+      <button class="map-control-btn" id="map-locate-btn" title="定位到当前位置">📍</button>
+      <button class="map-control-btn" id="map-clear-btn" title="清空对比">🗑️</button>
+    </div>
+    <div class="map-coords" id="map-coords">拖动地图探索更多区域</div>
+    <div id="map-container" class="map-container"></div>
+    <div class="map-legend" id="map-legend">
+      <h4>📊 业态图例</h4>
+      <div id="legend-items"></div>
+    </div>
+  </div>
+
+  <!-- 右侧：数据面板 -->
+  <div class="data-pane">
+
+    <div class="header">
+      <h1>📍 业态指数分析报告</h1>
+      <div class="meta" id="header-meta">加载中...</div>
+    </div>
+
+    <!-- 地点选择栏 -->
+    <div class="location-bar">
+      <label>📍 选择地点：</label>
+      <select id="location-select">
+        <option value="">-- 请选择 --</option>
+      </select>
+      <button id="add-compare-btn" class="btn-primary">+ 添加对比</button>
+      <span class="or-text">或</span>
+      <input type="text" id="location-input" placeholder="输入新地址分析...">
+      <button id="analyze-btn" class="btn-secondary">分析</button>
+    </div>
+
+    <!-- 已选对比地点 -->
+    <div class="compare-list" id="compare-list" style="display:none;">
+      <h4>📊 对比地点：</h4>
+      <div id="compare-tags"></div>
+    </div>
+
+    <!-- 单地点总结 -->
+    <div class="summary-box" id="summary-box" style="display:none;">
+      <h2>🎯 区域画像总结</h2>
+      <p id="summary-text"></p>
+    </div>
+
+    <!-- 卡片 -->
+    <div class="cards" id="cards">
+      <!-- 动态生成 -->
+    </div>
+
+    <!-- 图表 -->
+    <div class="chart-box">
+      <h3>📊 业态指数对比</h3>
+      <div id="chart-index" class="chart"></div>
+    </div>
+
+    <div class="chart-box">
+      <h3>🎯 雷达图画像</h3>
+      <div id="chart-radar" class="chart"></div>
+    </div>
+
+    <!-- 对比表格 -->
+    <div class="chart-box" id="compare-table-box" style="display:none;">
+      <h3>📊 多地点对比表</h3>
+      <div id="compare-table-container">
+        <table class="detail-table" id="compare-table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 明细 -->
+    <div class="chart-box">
+      <h3>📋 关键词POI明细</h3>
+      <div id="detail-table-container">
+        <table class="detail-table" id="detail-table">
+          <thead><tr><th>分组</th><th>维度排名</th><th>占比</th><th>关键词</th><th>POI数量</th><th>占比</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="footer">
+      业态指数分析 · 基于 高德地图POI数据 · 指数算法 log(n+1) · 检索半径5km
+    </div>
+
+  </div>
+
+</div>
+
+<script src="app.js?v=2"></script>
+</body>
+</html>

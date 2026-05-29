@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>业态指数分析报告 - 杭州市钱塘区金沙湖地铁站附近</title>
+<script src="echarts.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f8f9fb; color: #2c3e50; padding: 24px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 32px; border-radius: 16px; margin-bottom: 24px; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top: -50%; right: -10%; width: 300px; height: 300px; background: rgba(255,255,255,0.05); border-radius: 50%; }
+  .header h1 { font-size: 30px; margin-bottom: 10px; font-weight: 600; }
+  .header .meta { font-size: 14px; opacity: 0.92; line-height: 1.8; }
+  .summary-box { background: white; border-radius: 12px; padding: 24px 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); margin-bottom: 24px; border-left: 4px solid #667eea; }
+  .summary-box h2 { font-size: 18px; margin-bottom: 8px; color: #333; }
+  .summary-box p { font-size: 15px; color: #555; line-height: 1.8; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .card { background: white; border-radius: 12px; padding: 18px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); position: relative; transition: transform 0.2s, box-shadow 0.2s; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+  .card .rank { position: absolute; top: 12px; right: 14px; width: 24px; height: 24px; border-radius: 50%; color: white; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .card .rank-1 { background: linear-gradient(135deg, #ffd700, #ffaa00); }
+  .card .rank-2 { background: linear-gradient(135deg, #c0c0c0, #a0a0a0); }
+  .card .rank-3 { background: linear-gradient(135deg, #cd7f32, #b87333); }
+  .card .label { font-size: 13px; color: #8c939d; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+  .card .value { font-size: 32px; font-weight: 700; margin: 4px 0; }
+  .card .sub { font-size: 12px; color: #a0a6b0; margin-top: 6px; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+  .chart-box { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); margin-bottom: 24px; }
+  .chart-box h3 { margin-bottom: 16px; font-size: 17px; font-weight: 600; color: #333; display: flex; align-items: center; gap: 8px; }
+  .chart { width: 100%; height: 420px; }
+  .detail-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+  .detail-table th, .detail-table td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #f0f0f0; }
+  .detail-table th { background: #fafbfc; color: #606266; font-weight: 600; font-size: 13px; }
+  .detail-table tr:hover { background: #f8f9fa; }
+  .detail-table .tag { font-size: 11px; padding: 1px 6px; border-radius: 3px; }
+  .footer { text-align: center; font-size: 12px; color: #c0c4cc; margin-top: 36px; padding-bottom: 24px; }
+  @media (max-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>📍 业态指数分析报告</h1>
+    <div class="meta">
+      地址：浙江省杭州市钱塘区金沙湖(地铁站) ｜ 坐标：120.325720, 30.309246 ｜ 检索半径：5000m
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <h2>🎯 区域画像总结</h2>
+    <p><b>餐饮类</b>（7.08）、<b>应酬类</b>（6.81）、<b>加班/职场类</b>（6.62）
+        构成该区域前三业态。 餐饮高度发达，消费活力强劲。 文化类业态相对薄弱，有提升空间。</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="rank rank-2">2</div>
+      <div class="label"><span class="tag" style="background:#fef0f0;color:#f56c6c">应酬类</span></div>
+      <div class="value" style="color:#f56c6c">6.81</div>
+      <div class="sub">POI 902 家 · ln(902+1)</div>
+    </div>
+    <div class="card">
+      <div class="rank rank-3">3</div>
+      <div class="label"><span class="tag" style="background:#fdf6ec;color:#e6a23c">加班/职场类</span></div>
+      <div class="value" style="color:#e6a23c">6.62</div>
+      <div class="sub">POI 752 家 · ln(752+1)</div>
+    </div>
+    <div class="card">
+      
+      <div class="label"><span class="tag" style="background:#e8eaf6;color:#283593">文化类</span></div>
+      <div class="value" style="color:#283593">4.11</div>
+      <div class="sub">POI 60 家 · ln(60+1)</div>
+    </div>
+    <div class="card">
+      <div class="rank rank-1">1</div>
+      <div class="label"><span class="tag" style="background:#fff5e6;color:#ff8c00">餐饮类</span></div>
+      <div class="value" style="color:#ff8c00">7.08</div>
+      <div class="sub">POI 1183 家 · ln(1183+1)</div>
+    </div>
+    <div class="card">
+      
+      <div class="label"><span class="tag" style="background:#e0f7fa;color:#00838f">亲子类</span></div>
+      <div class="value" style="color:#00838f">4.30</div>
+      <div class="sub">POI 73 家 · ln(73+1)</div>
+    </div>
+    <div class="card">
+      
+      <div class="label"><span class="tag" style="background:#e3f2fd;color:#1565c0">医疗类</span></div>
+      <div class="value" style="color:#1565c0">5.56</div>
+      <div class="sub">POI 260 家 · ln(260+1)</div>
+    </div>
+    <div class="card">
+      
+      <div class="label"><span class="tag" style="background:#e0f2f1;color:#00695c">健身类</span></div>
+      <div class="value" style="color:#00695c">5.15</div>
+      <div class="sub">POI 172 家 · ln(172+1)</div>
+    </div>
+    <div class="card">
+      
+      <div class="label"><span class="tag" style="background:#fff3e0;color:#e65100">宠物类</span></div>
+      <div class="value" style="color:#e65100">5.03</div>
+      <div class="sub">POI 152 家 · ln(152+1)</div>
+    </div>
+    <div class="card">
+      
+      <div class="label"><span class="tag" style="background:#f3e5f5;color:#6a1b9a">金融类</span></div>
+      <div class="value" style="color:#6a1b9a">4.85</div>
+      <div class="sub">POI 127 家 · ln(127+1)</div>
+    </div>
+    <div class="card">
+      
+      <div class="label"><span class="tag" style="background:#e8f5e9;color:#2e7d32">快递类</span></div>
+      <div class="value" style="color:#2e7d32">5.58</div>
+      <div class="sub">POI 265 家 · ln(265+1)</div>
+    </div>
+    <div class="card">
+      
+      <div class="label"><span class="tag" style="background:#fce4ec;color:#c2185b">酒店类</span></div>
+      <div class="value" style="color:#c2185b">6.12</div>
+      <div class="sub">POI 453 家 · ln(453+1)</div>
+    </div>
+  </div>
+
+  <div class="chart-box">
+    <h3>📊 业态指数对比</h3>
+    <div id="chart-index" class="chart"></div>
+  </div>
+
+  <div class="chart-box">
+    <h3>🎯 雷达图画像</h3>
+    <div id="chart-radar" class="chart"></div>
+  </div>
+
+  <div class="chart-box">
+    <h3>📋 关键词POI明细</h3>
+    <table class="detail-table">
+      <tr><th>分组</th><th>关键词</th><th>POI数量</th><th>占比</th></tr>
+      <tr><td><span class="tag" style="background:#fef0f0;color:#f56c6c">应酬类</span></td><td>足浴</td><td>105</td><td>11.6%</td></tr>
+      <tr><td><span class="tag" style="background:#fef0f0;color:#f56c6c">应酬类</span></td><td>足疗</td><td>101</td><td>11.2%</td></tr>
+      <tr><td><span class="tag" style="background:#fef0f0;color:#f56c6c">应酬类</span></td><td>按摩</td><td>284</td><td>31.5%</td></tr>
+      <tr><td><span class="tag" style="background:#fef0f0;color:#f56c6c">应酬类</span></td><td>养生</td><td>204</td><td>22.6%</td></tr>
+      <tr><td><span class="tag" style="background:#fef0f0;color:#f56c6c">应酬类</span></td><td>烟酒行</td><td>200</td><td>22.2%</td></tr>
+      <tr><td><span class="tag" style="background:#fef0f0;color:#f56c6c">应酬类</span></td><td>名茶</td><td>6</td><td>0.7%</td></tr>
+      <tr><td><span class="tag" style="background:#fef0f0;color:#f56c6c">应酬类</span></td><td>商务KTV</td><td>2</td><td>0.2%</td></tr>
+      <tr><td><span class="tag" style="background:#fdf6ec;color:#e6a23c">加班/职场类</span></td><td>咖啡馆</td><td>266</td><td>35.4%</td></tr>
+      <tr><td><span class="tag" style="background:#fdf6ec;color:#e6a23c">加班/职场类</span></td><td>24小时便利店</td><td>74</td><td>9.8%</td></tr>
+      <tr><td><span class="tag" style="background:#fdf6ec;color:#e6a23c">加班/职场类</span></td><td>夜宵店</td><td>412</td><td>54.8%</td></tr>
+      <tr><td><span class="tag" style="background:#e8eaf6;color:#283593">文化类</span></td><td>茶馆</td><td>42</td><td>70.0%</td></tr>
+      <tr><td><span class="tag" style="background:#e8eaf6;color:#283593">文化类</span></td><td>书店</td><td>18</td><td>30.0%</td></tr>
+      <tr><td><span class="tag" style="background:#e8eaf6;color:#283593">文化类</span></td><td>文创馆</td><td>0</td><td>0.0%</td></tr>
+      <tr><td><span class="tag" style="background:#fff5e6;color:#ff8c00">餐饮类</span></td><td>火锅</td><td>214</td><td>18.1%</td></tr>
+      <tr><td><span class="tag" style="background:#fff5e6;color:#ff8c00">餐饮类</span></td><td>烧烤</td><td>291</td><td>24.6%</td></tr>
+      <tr><td><span class="tag" style="background:#fff5e6;color:#ff8c00">餐饮类</span></td><td>日料</td><td>57</td><td>4.8%</td></tr>
+      <tr><td><span class="tag" style="background:#fff5e6;color:#ff8c00">餐饮类</span></td><td>西餐</td><td>62</td><td>5.2%</td></tr>
+      <tr><td><span class="tag" style="background:#fff5e6;color:#ff8c00">餐饮类</span></td><td>奶茶</td><td>193</td><td>16.3%</td></tr>
+      <tr><td><span class="tag" style="background:#fff5e6;color:#ff8c00">餐饮类</span></td><td>中餐厅</td><td>366</td><td>30.9%</td></tr>
+      <tr><td><span class="tag" style="background:#e0f7fa;color:#00838f">亲子类</span></td><td>早教中心</td><td>7</td><td>9.6%</td></tr>
+      <tr><td><span class="tag" style="background:#e0f7fa;color:#00838f">亲子类</span></td><td>托班</td><td>13</td><td>17.8%</td></tr>
+      <tr><td><span class="tag" style="background:#e0f7fa;color:#00838f">亲子类</span></td><td>儿童乐园</td><td>15</td><td>20.5%</td></tr>
+      <tr><td><span class="tag" style="background:#e0f7fa;color:#00838f">亲子类</span></td><td>母婴店</td><td>38</td><td>52.1%</td></tr>
+      <tr><td><span class="tag" style="background:#e3f2fd;color:#1565c0">医疗类</span></td><td>医院</td><td>39</td><td>15.0%</td></tr>
+      <tr><td><span class="tag" style="background:#e3f2fd;color:#1565c0">医疗类</span></td><td>诊所</td><td>95</td><td>36.5%</td></tr>
+      <tr><td><span class="tag" style="background:#e3f2fd;color:#1565c0">医疗类</span></td><td>药店</td><td>108</td><td>41.5%</td></tr>
+      <tr><td><span class="tag" style="background:#e3f2fd;color:#1565c0">医疗类</span></td><td>体检中心</td><td>18</td><td>6.9%</td></tr>
+      <tr><td><span class="tag" style="background:#e0f2f1;color:#00695c">健身类</span></td><td>健身房</td><td>103</td><td>59.9%</td></tr>
+      <tr><td><span class="tag" style="background:#e0f2f1;color:#00695c">健身类</span></td><td>瑜伽馆</td><td>39</td><td>22.7%</td></tr>
+      <tr><td><span class="tag" style="background:#e0f2f1;color:#00695c">健身类</span></td><td>游泳馆</td><td>12</td><td>7.0%</td></tr>
+      <tr><td><span class="tag" style="background:#e0f2f1;color:#00695c">健身类</span></td><td>羽毛球</td><td>18</td><td>10.5%</td></tr>
+      <tr><td><span class="tag" style="background:#fff3e0;color:#e65100">宠物类</span></td><td>宠物医院</td><td>28</td><td>18.4%</td></tr>
+      <tr><td><span class="tag" style="background:#fff3e0;color:#e65100">宠物类</span></td><td>宠物店</td><td>95</td><td>62.5%</td></tr>
+      <tr><td><span class="tag" style="background:#fff3e0;color:#e65100">宠物类</span></td><td>宠物美容</td><td>29</td><td>19.1%</td></tr>
+      <tr><td><span class="tag" style="background:#f3e5f5;color:#6a1b9a">金融类</span></td><td>银行</td><td>89</td><td>70.1%</td></tr>
+      <tr><td><span class="tag" style="background:#f3e5f5;color:#6a1b9a">金融类</span></td><td>ATM</td><td>27</td><td>21.3%</td></tr>
+      <tr><td><span class="tag" style="background:#f3e5f5;color:#6a1b9a">金融类</span></td><td>证券公司</td><td>5</td><td>3.9%</td></tr>
+      <tr><td><span class="tag" style="background:#f3e5f5;color:#6a1b9a">金融类</span></td><td>典当行</td><td>6</td><td>4.7%</td></tr>
+      <tr><td><span class="tag" style="background:#e8f5e9;color:#2e7d32">快递类</span></td><td>菜鸟驿站</td><td>119</td><td>44.9%</td></tr>
+      <tr><td><span class="tag" style="background:#e8f5e9;color:#2e7d32">快递类</span></td><td>快递柜</td><td>104</td><td>39.2%</td></tr>
+      <tr><td><span class="tag" style="background:#e8f5e9;color:#2e7d32">快递类</span></td><td>顺丰网点</td><td>42</td><td>15.8%</td></tr>
+      <tr><td><span class="tag" style="background:#fce4ec;color:#c2185b">酒店类</span></td><td>星级酒店</td><td>0</td><td>0.0%</td></tr>
+      <tr><td><span class="tag" style="background:#fce4ec;color:#c2185b">酒店类</span></td><td>快捷酒店</td><td>214</td><td>47.2%</td></tr>
+      <tr><td><span class="tag" style="background:#fce4ec;color:#c2185b">酒店类</span></td><td>民宿</td><td>239</td><td>52.8%</td></tr>
+    </table>
+  </div>
+
+  <div class="footer">
+    业态指数分析 · 基于 高德地图POI数据 · 指数算法 log(n+1) · 检索半径5km
+  </div>
+</div>
+
+<script>
+
+var chartIndex = echarts.init(document.getElementById('chart-index'));
+chartIndex.setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  legend: { data: ['POI总数', '标准化指数'] },
+  grid: { left: '3%', right: '4%', bottom: '12%', containLabel: true },
+  xAxis: {
+    type: 'category',
+    data: ["应酬类", "加班/职场类", "文化类", "餐饮类", "亲子类", "医疗类", "健身类", "宠物类", "金融类", "快递类", "酒店类"],
+    axisLabel: { rotate: 30, fontSize: 11, color: '#666' }
+  },
+  yAxis: [
+    { type: 'value', name: 'POI数量', position: 'left', nameTextStyle: { color: '#999' } },
+    { type: 'value', name: '指数', position: 'right', nameTextStyle: { color: '#999' } }
+  ],
+  series: [
+    {
+      name: 'POI总数', type: 'bar', barWidth: '35%',
+      data: [902, 752, 60, 1183, 73, 260, 172, 152, 127, 265, 453],
+      itemStyle: { borderRadius: [4,4,0,0], color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#667eea'},{offset:1,color:'#764ba2'}]) },
+      label: { show: true, position: 'top', formatter: '{c}', fontSize: 11, color: '#666' }
+    },
+    {
+      name: '标准化指数', type: 'line', yAxisIndex: 1,
+      data: [6.8057, 6.6241, 4.1109, 7.0767, 4.3041, 5.5645, 5.1533, 5.0304, 4.852, 5.5835, 6.1181],
+      lineStyle: { width: 3, color: '#ff8c00' },
+      itemStyle: { color: '#ff8c00' },
+      symbolSize: 8,
+      label: { show: true, formatter: '{c}', fontSize: 10, color: '#ff8c00' }
+    }
+  ]
+});
+
+var chartRadar = echarts.init(document.getElementById('chart-radar'));
+chartRadar.setOption({
+  tooltip: {},
+  radar: {
+    indicator: [{"name": "应酬类", "max": 8.138205}, {"name": "加班/职场类", "max": 8.138205}, {"name": "文化类", "max": 8.138205}, {"name": "餐饮类", "max": 8.138205}, {"name": "亲子类", "max": 8.138205}, {"name": "医疗类", "max": 8.138205}, {"name": "健身类", "max": 8.138205}, {"name": "宠物类", "max": 8.138205}, {"name": "金融类", "max": 8.138205}, {"name": "快递类", "max": 8.138205}, {"name": "酒店类", "max": 8.138205}],
+    shape: 'circle',
+    splitNumber: 5,
+    axisName: { color: '#606266', fontSize: 12 },
+    splitArea: { areaStyle: { color: ['#f8f9fb', '#fff'] } },
+    axisLine: { lineStyle: { color: '#e0e0e0' } },
+    splitLine: { lineStyle: { color: '#e8e8e8' } }
+  },
+  series: [{
+    type: 'radar',
+    data: [{
+      value: [6.8057, 6.6241, 4.1109, 7.0767, 4.3041, 5.5645, 5.1533, 5.0304, 4.852, 5.5835, 6.1181],
+      name: '业态指数',
+      areaStyle: { color: 'rgba(102,126,234,0.2)' },
+      lineStyle: { width: 2, color: '#667eea' },
+      itemStyle: { color: '#667eea' }
+    }]
+  }]
+});
+
+window.addEventListener('resize', function() {
+  chartIndex.resize();
+  chartRadar.resize();
+});
+</script>
+</body>
+</html>
