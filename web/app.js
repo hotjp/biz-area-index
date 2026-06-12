@@ -61,6 +61,35 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('map-search-input').addEventListener('keypress', (e) => {
     if (e.key === 'Enter') searchMapLocation();
   });
+
+  // 业态图例折叠
+  const legend = document.getElementById('map-legend');
+  const legendToggle = document.getElementById('legend-toggle');
+  if (legend && legendToggle) {
+    const setLegendCollapsed = (collapsed) => {
+      legend.classList.toggle('collapsed', collapsed);
+      legendToggle.textContent = collapsed ? '▶' : '▼';
+      legendToggle.title = collapsed ? '展开' : '折叠';
+    };
+    legendToggle.addEventListener('click', () => {
+      setLegendCollapsed(!legend.classList.contains('collapsed'));
+    });
+    legend.querySelector('h4 > span').addEventListener('click', () => {
+      setLegendCollapsed(!legend.classList.contains('collapsed'));
+    });
+  }
+
+  // 返回顶部
+  const dataPane = document.querySelector('.data-pane');
+  const backToTop = document.getElementById('back-to-top');
+  if (dataPane && backToTop) {
+    backToTop.addEventListener('click', () => {
+      dataPane.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    dataPane.addEventListener('scroll', () => {
+      backToTop.style.display = dataPane.scrollTop > 300 ? 'block' : 'none';
+    });
+  }
 });
 
 // ============ 加载地点列表 ============
@@ -166,7 +195,8 @@ function renderSingle(data) {
   const { address, formatted_address, location, radius, groups } = data;
   const groupNames = Object.keys(groups);
   const groupList = groupNames.map(g => ({
-    name: g, total: groups[g].total, index: groups[g].index, keywords: groups[g].keywords
+    name: g, total: groups[g].total, index: groups[g].index, keywords: groups[g].keywords,
+    percentage: groups[g].percentage
   }));
   const sorted = [...groupList].sort((a, b) => b.index - a.index);
   const rankMap = {};
@@ -176,25 +206,38 @@ function renderSingle(data) {
     `地址：${address || formatted_address} ｜ 坐标：${location.lng.toFixed(6)}, ${location.lat.toFixed(6)} ｜ 检索半径：${radius}m`;
 
   const top3 = sorted.slice(0, 3);
-  const cultureIndex = groups["文化类"].index;
+  const cultureIndex = groups["文化类"] ? groups["文化类"].index : 0;
   const avgIndex = sorted.reduce((s, g) => s + g.index, 0) / sorted.length;
 
-  let summaryText = `<b>${top3[0].name}</b>（${top3[0].index.toFixed(2)}，第1名，占${top3[0].percentage?.toFixed(1) || 0}%）、<b>${top3[1].name}</b>（${top3[1].index.toFixed(2)}，第2名，占${top3[1].percentage?.toFixed(1) || 0}%）、<b>${top3[2].name}</b>（${top3[2].index.toFixed(2)}，第3名，占${top3[2].percentage?.toFixed(1) || 0}%）构成该区域前三业态。`;
+  // 头部三个 chip
+  const chipsHtml = top3.map((g, i) => {
+    const rank = i + 1;
+    const idx = (g.index ?? 0).toFixed(2);
+    return `<span class="chip top${rank}"><span class="chip-rank">${rank}</span><span>${g.name}</span><span class="chip-idx">${idx}</span></span>`;
+  }).join('');
 
-  if (top3[0].name === "餐饮类") summaryText += " 餐饮高度发达，消费活力强劲。";
-  else if (top3[0].name === "应酬类") summaryText += " 商务社交氛围浓厚。";
-  else if (top3[0].name === "购物/零售类") summaryText += " 商业配套完善，消费选择多样。";
+  let narrativeParts = [];
+  narrativeParts.push('该区域业态以 <b>' + top3[0].name + '</b>、<b>' + top3[1].name + '</b>、<b>' + top3[2].name + '</b> 三类为主导。');
+
+  if (top3[0].name === "餐饮类") narrativeParts.push("餐饮高度发达，消费活力强劲。");
+  else if (top3[0].name === "应酬类") narrativeParts.push("商务社交氛围浓厚。");
+  else if (top3[0].name === "购物/零售类") narrativeParts.push("商业配套完善，消费选择多样。");
 
   if (top3.some(g => g.name === "文化类")) {
-    summaryText += " 文化生活丰富。";
+    narrativeParts.push("文化生活丰富。");
   } else if (cultureIndex >= 6.0) {
-    summaryText += ` 文化类业态较为丰富（指数 ${cultureIndex.toFixed(2)}），但受其他强势业态挤压未进入前三。`;
-  } else if (cultureIndex < avgIndex) {
-    summaryText += " 文化类业态相对薄弱，有提升空间。";
+    narrativeParts.push(`文化类业态较丰富（指数 ${cultureIndex.toFixed(2)}），但受其他强势业态挤压未进入前三。`);
+  } else if (cultureIndex > 0 && cultureIndex < avgIndex) {
+    narrativeParts.push("文化类业态相对薄弱，有提升空间。");
   }
 
-  document.getElementById('summary-text').innerHTML = summaryText;
-  document.getElementById('summary-box').style.display = 'block';
+  const summaryBox = document.getElementById('summary-box');
+  summaryBox.innerHTML = `
+    <h2>🎯 区域画像总结</h2>
+    <div class="summary-top3">${chipsHtml}</div>
+    <p class="summary-text">${narrativeParts.join(' ')}</p>
+  `;
+  summaryBox.style.display = 'block';
   document.getElementById('compare-table-box').style.display = 'none';
 
   const cardsContainer = document.getElementById('cards');
@@ -202,14 +245,15 @@ function renderSingle(data) {
   cardsContainer.innerHTML = groupList.map(g => {
     const rank = rankMap[g.name];
     const color = TAG_COLORS[g.name] || { bg: '#f5f5f5', text: '#666' };
-    const rankBadge = rank <= 3 ? `<div class="rank rank-${rank}">${rank}</div>` : '';
-    const pct = g.percentage?.toFixed(1) || 0;
+    const rankBadge = rank <= 3 ? `<span class="rank rank-${rank}" title="第${rank}名">${rank}</span>` : '';
+    const pctNum = (typeof g.percentage === 'number' && g.percentage > 0) ? g.percentage.toFixed(1) : null;
+    const pctText = pctNum !== null ? `占 ${pctNum}%` : '占比 -';
+    const topClass = rank <= 3 ? ' top-rank' : '';
     return `
-      <div class="card">
-        ${rankBadge}
-        <div class="label"><span class="tag" style="background:${color.bg};color:${color.text}">${g.name}</span></div>
+      <div class="card${topClass}">
+        <div class="label"><span class="tag" style="background:${color.bg};color:${color.text}">${g.name}</span>${rankBadge}</div>
         <div class="value" style="color:${color.text}">${g.index.toFixed(2)}</div>
-        <div class="sub">第${rank}名 · 占${pct}% · POI ${g.total} 家</div>
+        <div class="sub">第${rank}名 · ${pctText} · POI ${g.total} 家</div>
       </div>
     `;
   }).join('');
@@ -507,7 +551,13 @@ function updateMapMarkers() {
 
   // 调整视野
   if (mapMarkers.length > 0) {
-    map.setFitView(mapMarkers, false, [60, 60, 60, 60]);
+    if (selectedLocations.length === 1) {
+      // 单地点模式:固定 zoom,让 5km 圈显眼
+      const m = selectedLocations[0];
+      map.setZoomAndCenter(12, [m.data.location.lng, m.data.location.lat]);
+    } else {
+      map.setFitView(mapMarkers, false, [60, 60, 60, 60]);
+    }
   }
 }
 

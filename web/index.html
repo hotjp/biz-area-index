@@ -30,9 +30,12 @@
     </div>
     <div class="map-coords" id="map-coords">拖动地图探索更多区域</div>
     <div id="map-container" class="map-container"></div>
-    <div class="map-legend" id="map-legend">
-      <h4>📊 业态图例</h4>
-      <div id="legend-items"></div>
+    <div class="map-legend collapsed" id="map-legend">
+      <h4>
+        <span>📊 业态图例</span>
+        <button class="legend-toggle" id="legend-toggle" title="展开/折叠">▶</button>
+      </h4>
+      <div class="legend-body" id="legend-items"></div>
     </div>
   </div>
 
@@ -75,12 +78,12 @@
 
     <!-- 图表 -->
     <div class="chart-box">
-      <h3>📊 业态指数对比</h3>
+      <h3>📈 业态指数对比</h3>
       <div id="chart-index" class="chart"></div>
     </div>
 
     <div class="chart-box">
-      <h3>🎯 雷达图画像</h3>
+      <h3>🕸️ 雷达图画像</h3>
       <div id="chart-radar" class="chart"></div>
     </div>
 
@@ -105,6 +108,8 @@
         </table>
       </div>
     </div>
+
+    <button class="back-to-top" id="back-to-top" title="返回顶部" style="display:none;">↑</button>
 
     <div class="footer">
       业态指数分析 · 基于 高德地图POI数据 · 指数算法 log(n+1) · 检索半径5km
